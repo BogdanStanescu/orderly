@@ -24,7 +24,9 @@ const ordersOf = (userId: string) => collection(database, "users", userId, "orde
 
 export const saveOrder = (userId: string, order: Order) => setDoc(doc(ordersOf(userId), order.id), order);
 
-export const subscribeToOrders = (userId: string, onOrders: (orders: Order[]) => void) =>
-  onSnapshot(query(ordersOf(userId), orderBy("createdAt", "desc")), (snapshot) =>
-    onOrders(snapshot.docs.map((orderDocument) => orderDocument.data()))
+export const subscribeToOrders = (userId: string, onOrders: (orders: Order[]) => void, onError: () => void) =>
+  onSnapshot(
+    query(ordersOf(userId), orderBy("createdAt", "desc")),
+    (snapshot) => onOrders(snapshot.docs.map((orderDocument) => orderDocument.data())),
+    onError
   );
