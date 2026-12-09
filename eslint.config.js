@@ -7,7 +7,10 @@ export default typescript.config(
   { ignores: ["dist"] },
   {
     files: ["**/*.{ts,tsx}"],
-    extends: [javascript.configs.recommended, ...typescript.configs.recommended],
+    extends: [
+      javascript.configs.recommended,
+      ...typescript.configs.recommended,
+    ],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
     plugins: { "react-hooks": reactHooks },
     rules: {
@@ -15,5 +18,5 @@ export default typescript.config(
       eqeqeq: "error",
       "@typescript-eslint/no-explicit-any": "error",
     },
-  }
+  },
 );

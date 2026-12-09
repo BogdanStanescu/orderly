@@ -14,7 +14,7 @@ describe("imageSourceSet", () => {
     const url = "/products/enamel-mug-720.webp";
 
     expect(imageSourceSet(url)).toBe(
-      "/products/enamel-mug-320.webp 320w, /products/enamel-mug-480.webp 480w, /products/enamel-mug-720.webp 720w"
+      "/products/enamel-mug-320.webp 320w, /products/enamel-mug-480.webp 480w, /products/enamel-mug-720.webp 720w",
     );
   });
 });

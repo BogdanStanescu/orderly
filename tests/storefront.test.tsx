@@ -16,10 +16,12 @@ describe("ProductCard", () => {
       <StoreProvider>
         <ProductCard product={products[0]} isImageEager />
         <BasketCount />
-      </StoreProvider>
+      </StoreProvider>,
     );
 
-    await userEvent.click(screen.getByRole("button", { name: "Add to basket" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Add to basket" }),
+    );
 
     expect(screen.getByText("Basket: 1")).toBeInTheDocument();
   });
@@ -28,7 +30,7 @@ describe("ProductCard", () => {
     render(
       <StoreProvider>
         <ProductCard product={products[0]} isImageEager={false} />
-      </StoreProvider>
+      </StoreProvider>,
     );
 
     const image = screen.getByRole("img", { name: products[0].name });
@@ -45,10 +47,14 @@ describe("HomePage", () => {
         <MemoryRouter initialEntries={["/?q=mug"]}>
           <HomePage />
         </MemoryRouter>
-      </StoreProvider>
+      </StoreProvider>,
     );
 
-    expect(screen.getByRole("heading", { name: "Enamel mug" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Smartwatch" })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Enamel mug" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Smartwatch" }),
+    ).not.toBeInTheDocument();
   });
 });

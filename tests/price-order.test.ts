@@ -3,7 +3,9 @@ import { InvalidOrderError, priceOrder } from "../src/lib/price-order";
 
 describe("priceOrder", () => {
   it("adds up catalog prices, counting a product once per time it was added", () => {
-    expect(priceOrder(["enamel-mug", "enamel-mug", "sunglasses"])).toBe(1200 + 1200 + 3900);
+    expect(priceOrder(["enamel-mug", "enamel-mug", "sunglasses"])).toBe(
+      1200 + 1200 + 3900,
+    );
   });
 
   it("rejects an empty basket", () => {
@@ -11,6 +13,8 @@ describe("priceOrder", () => {
   });
 
   it("rejects a product that isn't in the catalog", () => {
-    expect(() => priceOrder(["enamel-mug", "free-laptop"])).toThrow('There\'s no product with the ID "free-laptop".');
+    expect(() => priceOrder(["enamel-mug", "free-laptop"])).toThrow(
+      'There\'s no product with the ID "free-laptop".',
+    );
   });
 });

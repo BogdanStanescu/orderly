@@ -21,7 +21,7 @@ describe("BasketPage", () => {
           <ProductCard product={mug} isImageEager={false} />
           <BasketPage />
         </StoreProvider>
-      </MemoryRouter>
+      </MemoryRouter>,
     );
 
     const addToBasket = screen.getByRole("button", { name: "Add to basket" });
@@ -33,13 +33,21 @@ describe("BasketPage", () => {
     expect(within(line).getByText("3 × $12.00")).toBeInTheDocument();
     expect(within(line).getByText("$36.00")).toBeInTheDocument();
 
-    await userEvent.click(within(line).getByRole("button", { name: "Add one more Enamel mug" }));
+    await userEvent.click(
+      within(line).getByRole("button", { name: "Add one more Enamel mug" }),
+    );
     expect(within(line).getByText("$48.00")).toBeInTheDocument();
 
-    await userEvent.click(within(line).getByRole("button", { name: "Remove one Enamel mug" }));
+    await userEvent.click(
+      within(line).getByRole("button", { name: "Remove one Enamel mug" }),
+    );
     expect(within(line).getByText("$36.00")).toBeInTheDocument();
 
-    await userEvent.click(within(line).getByRole("button", { name: "Remove Enamel mug from the basket" }));
+    await userEvent.click(
+      within(line).getByRole("button", {
+        name: "Remove Enamel mug from the basket",
+      }),
+    );
     expect(screen.getByText("Your basket is empty.")).toBeInTheDocument();
   });
 });

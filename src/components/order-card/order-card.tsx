@@ -13,11 +13,21 @@ export const OrderCard = ({ order }: OrderCardProps) => (
     </header>
 
     <ul className="divide-y divide-line">
-      {groupItems(order.items, (item) => item.productId).map(({ item, quantity }) => (
-        <BasketItem key={item.productId} name={item.name} priceInCents={item.priceInCents} quantity={quantity} image={{ url: item.imageUrl, alt: item.name }} />
-      ))}
+      {groupItems(order.items, (item) => item.productId).map(
+        ({ item, quantity }) => (
+          <BasketItem
+            key={item.productId}
+            name={item.name}
+            priceInCents={item.priceInCents}
+            quantity={quantity}
+            image={{ url: item.imageUrl, alt: item.name }}
+          />
+        ),
+      )}
     </ul>
 
-    <p className="border-t border-line pt-4 text-right font-semibold">Total {formatPrice(order.amountInCents)}</p>
+    <p className="border-t border-line pt-4 text-right font-semibold">
+      Total {formatPrice(order.amountInCents)}
+    </p>
   </article>
 );

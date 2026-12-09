@@ -21,7 +21,12 @@ export const HeaderAccount = () => {
   }
 
   return (
-    <button type="button" onClick={() => signOut(auth)} className={ACCOUNT_LINK_CLASS_NAME} title={state.user.email}>
+    <button
+      type="button"
+      onClick={() => signOut(auth)}
+      className={ACCOUNT_LINK_CLASS_NAME}
+      title={state.user.email}
+    >
       <LogOut aria-hidden className="size-4" />
       Sign out
     </button>

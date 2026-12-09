@@ -26,7 +26,10 @@ export const Header = () => {
             <span className="hidden md:inline">Orders</span>
           </Link>
 
-          <Link to={ROUTES.basket} className={`${NAVIGATION_LINK_CLASS_NAME} bg-brand-50 text-brand-800 hover:bg-brand-100`}>
+          <Link
+            to={ROUTES.basket}
+            className={`${NAVIGATION_LINK_CLASS_NAME} bg-brand-50 text-brand-800 hover:bg-brand-100`}
+          >
             <ShoppingBasket aria-hidden className="size-4" />
             <span className="sr-only">Basket,</span>
             {state.basket.length}

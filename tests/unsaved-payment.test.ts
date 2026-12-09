@@ -6,7 +6,10 @@ describe("isUnsavedPaymentState", () => {
     expect(isUnsavedPaymentState({ unsavedPaymentId: "pi_123" })).toBe(true);
   });
 
-  it.each([null, undefined, "pi_123", {}, { unsavedPaymentId: 42 }])("ignores anything else: %o", (state) => {
-    expect(isUnsavedPaymentState(state)).toBe(false);
-  });
+  it.each([null, undefined, "pi_123", {}, { unsavedPaymentId: 42 }])(
+    "ignores anything else: %o",
+    (state) => {
+      expect(isUnsavedPaymentState(state)).toBe(false);
+    },
+  );
 });

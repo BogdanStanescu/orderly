@@ -17,7 +17,7 @@ export const useOrders = (userId: string | undefined) => {
         setOrders(nextOrders);
         setHasError(false);
       },
-      () => setHasError(true)
+      () => setHasError(true),
     );
   }, [userId]);
 

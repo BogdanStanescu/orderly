@@ -15,7 +15,9 @@ export const priceOrder = (productIds: string[]) => {
     const product = findProduct(productId);
 
     if (!product) {
-      throw new InvalidOrderError(`There's no product with the ID "${productId}".`);
+      throw new InvalidOrderError(
+        `There's no product with the ID "${productId}".`,
+      );
     }
 
     return product;

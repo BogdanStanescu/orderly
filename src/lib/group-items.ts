@@ -4,7 +4,10 @@ export interface GroupedLine<Item> {
 }
 
 // Collapses repeated entries into one line per key, in the order each first appears.
-export const groupItems = <Item>(items: Item[], keyOf: (item: Item) => string) => {
+export const groupItems = <Item>(
+  items: Item[],
+  keyOf: (item: Item) => string,
+) => {
   const lines = new Map<string, GroupedLine<Item>>();
 
   items.forEach((item) => {

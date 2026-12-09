@@ -2,7 +2,8 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { DEMO_BANNER_DISMISSED_KEY } from "@/constants/store";
 
-const isDismissed = () => localStorage.getItem(DEMO_BANNER_DISMISSED_KEY) === "true";
+const isDismissed = () =>
+  localStorage.getItem(DEMO_BANNER_DISMISSED_KEY) === "true";
 
 export const DemoBanner = () => {
   const [isVisible, setIsVisible] = useState(() => !isDismissed());
@@ -17,10 +18,15 @@ export const DemoBanner = () => {
   };
 
   return (
-    <div role="region" aria-label="Demo notice" className="bg-brand-700 text-white">
+    <div
+      role="region"
+      aria-label="Demo notice"
+      className="bg-brand-700 text-white"
+    >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 text-sm">
         <p className="flex-1 text-center">
-          Orderly is a demo store. Payments run in Stripe test mode, and the photos come from Unsplash via Wikimedia Commons.
+          Orderly is a demo store. Payments run in Stripe test mode, and the
+          photos come from Unsplash via Wikimedia Commons.
         </p>
         <button
           type="button"

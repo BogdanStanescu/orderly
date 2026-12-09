@@ -19,7 +19,12 @@ const PaymentPage = () => {
   const { clientSecret, error } = usePaymentIntent(state.basket);
 
   if (!state.user) {
-    return <Navigate to={`${ROUTES.login}?${NEXT_PAGE_PARAMETER}=${ROUTES.payment}`} replace />;
+    return (
+      <Navigate
+        to={`${ROUTES.login}?${NEXT_PAGE_PARAMETER}=${ROUTES.payment}`}
+        replace
+      />
+    );
   }
 
   if (!basketProducts.length) {
@@ -27,9 +32,13 @@ const PaymentPage = () => {
   }
 
   return (
-    <div className={`${PAGE_CLASS_NAME} grid items-start gap-6 lg:grid-cols-[1fr_380px]`}>
+    <div
+      className={`${PAGE_CLASS_NAME} grid items-start gap-6 lg:grid-cols-[1fr_380px]`}
+    >
       <section className={`${CARD_CLASS_NAME} px-6 py-2`}>
-        <h1 className="border-b border-line py-4 text-xl font-bold">Checkout</h1>
+        <h1 className="border-b border-line py-4 text-xl font-bold">
+          Checkout
+        </h1>
 
         <div className="border-b border-line py-4">
           <h2 className="text-sm font-semibold text-muted">Delivery address</h2>
@@ -41,20 +50,39 @@ const PaymentPage = () => {
 
         <ul className="divide-y divide-line">
           {basketLines.map(({ item: product, quantity }) => (
-            <BasketItem key={product.id} name={product.name} priceInCents={product.priceInCents} quantity={quantity} image={product.image} />
+            <BasketItem
+              key={product.id}
+              name={product.name}
+              priceInCents={product.priceInCents}
+              quantity={quantity}
+              image={product.image}
+            />
           ))}
         </ul>
       </section>
 
       <aside className={`${CARD_CLASS_NAME} p-6`}>
         <h2 className="mb-4 text-lg font-bold">Payment</h2>
-        {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {error}
+          </p>
+        )}
         {clientSecret && (
           <Elements stripe={stripePromise}>
-            <PaymentForm clientSecret={clientSecret} products={basketProducts} amountInCents={priceOrder(state.basket)} />
+            <PaymentForm
+              clientSecret={clientSecret}
+              products={basketProducts}
+              amountInCents={priceOrder(state.basket)}
+            />
           </Elements>
         )}
-        {!clientSecret && !error && <p className="text-sm text-muted">Preparing your payment…</p>}
+        {!clientSecret && !error && (
+          <p className="text-sm text-muted">Preparing your payment…</p>
+        )}
       </aside>
     </div>
   );

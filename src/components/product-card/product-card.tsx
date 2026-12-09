@@ -10,19 +10,27 @@ export const ProductCard = ({ product, isImageEager }: ProductCardProps) => {
   const { dispatch } = useStore();
 
   return (
-    <article className={`${CARD_CLASS_NAME} flex flex-col overflow-hidden transition-shadow hover:shadow-lg`}>
+    <article
+      className={`${CARD_CLASS_NAME} flex flex-col overflow-hidden transition-shadow hover:shadow-lg`}
+    >
       <ProductImage image={product.image} isEager={isImageEager} />
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="font-semibold">{product.name}</h3>
-        <p className="text-sm leading-relaxed text-muted">{product.description}</p>
+        <p className="text-sm leading-relaxed text-muted">
+          {product.description}
+        </p>
         <Rating rating={product.rating} />
 
         <div className="mt-auto flex flex-col gap-3 pt-3">
-          <span className="text-lg font-bold">{formatPrice(product.priceInCents)}</span>
+          <span className="text-lg font-bold">
+            {formatPrice(product.priceInCents)}
+          </span>
           <button
             type="button"
-            onClick={() => dispatch({ type: "addToBasket", productId: product.id })}
+            onClick={() =>
+              dispatch({ type: "addToBasket", productId: product.id })
+            }
             className={`${PRIMARY_BUTTON_CLASS_NAME} w-full whitespace-nowrap`}
           >
             <Plus aria-hidden className="size-4" />

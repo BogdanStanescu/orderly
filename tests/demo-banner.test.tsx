@@ -8,7 +8,9 @@ describe("DemoBanner", () => {
 
   it("stays closed after the shopper closes it", async () => {
     const { unmount } = render(<DemoBanner />);
-    await userEvent.click(screen.getByRole("button", { name: "Close the demo notice" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Close the demo notice" }),
+    );
     expect(screen.queryByRole("region", { name: "Demo notice" })).toBeNull();
 
     unmount();

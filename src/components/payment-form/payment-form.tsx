@@ -10,7 +10,11 @@ import { formatPrice } from "@/lib/format-price";
 import { saveOrder } from "@/lib/orders";
 import type { PaymentFormProps } from "./payment-form.types";
 
-export const PaymentForm = ({ clientSecret, products, amountInCents }: PaymentFormProps) => {
+export const PaymentForm = ({
+  clientSecret,
+  products,
+  amountInCents,
+}: PaymentFormProps) => {
   const stripe = useStripe();
   const elements = useElements();
   const navigate = useNavigate();
@@ -28,7 +32,9 @@ export const PaymentForm = ({ clientSecret, products, amountInCents }: PaymentFo
     }
 
     setIsProcessing(true);
-    const result = await stripe.confirmCardPayment(clientSecret, { payment_method: { card } });
+    const result = await stripe.confirmCardPayment(clientSecret, {
+      payment_method: { card },
+    });
 
     if (result.error) {
       setError(result.error.message ?? "The payment didn't go through.");
@@ -63,7 +69,10 @@ export const PaymentForm = ({ clientSecret, products, amountInCents }: PaymentFo
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="rounded-xl border border-line bg-white px-4 py-3.5 focus-within:border-brand-600">
         <CardElement
-          options={{ hidePostalCode: true, style: { base: { fontSize: "16px", color: "#0f172a" } } }}
+          options={{
+            hidePostalCode: true,
+            style: { base: { fontSize: "16px", color: "#0f172a" } },
+          }}
           onChange={(event) => {
             setIsCardComplete(event.complete);
             setError(event.error?.message ?? null);
@@ -72,17 +81,25 @@ export const PaymentForm = ({ clientSecret, products, amountInCents }: PaymentFo
       </div>
 
       <p className="text-sm text-muted">
-        Use Stripe&apos;s test card <span className="font-mono text-ink">{TEST_CARD_NUMBER}</span> with any future date and
-        any CVC.
+        Use Stripe&apos;s test card{" "}
+        <span className="font-mono text-ink">{TEST_CARD_NUMBER}</span> with any
+        future date and any CVC.
       </p>
 
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p
+          role="alert"
+          className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
           {error}
         </p>
       )}
 
-      <button type="submit" disabled={!stripe || !isCardComplete || isProcessing} className={PRIMARY_BUTTON_CLASS_NAME}>
+      <button
+        type="submit"
+        disabled={!stripe || !isCardComplete || isProcessing}
+        className={PRIMARY_BUTTON_CLASS_NAME}
+      >
         <Lock aria-hidden className="size-4" />
         {isProcessing ? "Processing…" : `Pay ${formatPrice(amountInCents)}`}
       </button>

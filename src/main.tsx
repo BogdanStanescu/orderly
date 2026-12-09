@@ -14,6 +14,6 @@ if (rootElement) {
         <App />
       </StoreProvider>
       <Analytics />
-    </StrictMode>
+    </StrictMode>,
   );
 }

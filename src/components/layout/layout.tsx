@@ -14,7 +14,12 @@ export const Layout = () => (
 
     <footer className="border-t border-line bg-white px-4 py-6 text-center text-sm text-muted">
       Crafted with <span aria-label="love">❤️</span> by{" "}
-      <a href={AUTHOR.linkedinUrl} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-brand-700 hover:underline">
+      <a
+        href={AUTHOR.linkedinUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="font-semibold text-ink hover:text-brand-700 hover:underline"
+      >
         {AUTHOR.name}
       </a>
     </footer>

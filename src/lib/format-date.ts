@@ -1,6 +1,9 @@
 import { LOCALE } from "../constants/money";
 
-const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: "long", timeStyle: "short" });
+const dateFormat = new Intl.DateTimeFormat(LOCALE, {
+  dateStyle: "long",
+  timeStyle: "short",
+});
 
 const MILLISECONDS_PER_SECOND = 1000;
 

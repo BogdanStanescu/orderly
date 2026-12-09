@@ -12,9 +12,11 @@ export const useAuthListener = () => {
       onAuthStateChanged(auth, (firebaseUser) =>
         dispatch({
           type: "setUser",
-          user: firebaseUser ? { id: firebaseUser.uid, email: firebaseUser.email ?? "" } : null,
-        })
+          user: firebaseUser
+            ? { id: firebaseUser.uid, email: firebaseUser.email ?? "" }
+            : null,
+        }),
       ),
-    [dispatch]
+    [dispatch],
   );
 };

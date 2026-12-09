@@ -48,14 +48,14 @@ The catalog lives in `src/data/products.ts`. `src/lib/price-order.ts` turns a li
 
 ### Stack
 
-| Area | Library |
-| --- | --- |
-| App | React 19, TypeScript, Vite, React Router |
-| Styling | Tailwind CSS 4, lucide-react icons |
-| Accounts and orders | Firebase Authentication, Cloud Firestore |
-| Payments | Stripe PaymentIntents, Stripe.js card element |
-| Server | One Vercel function (`api/payments.ts`) |
-| Tests | Vitest, Testing Library |
+| Area                | Library                                       |
+| ------------------- | --------------------------------------------- |
+| App                 | React 19, TypeScript, Vite, React Router      |
+| Styling             | Tailwind CSS 4, lucide-react icons            |
+| Accounts and orders | Firebase Authentication, Cloud Firestore      |
+| Payments            | Stripe PaymentIntents, Stripe.js card element |
+| Server              | One Vercel function (`api/payments.ts`)       |
+| Tests               | Vitest, Testing Library                       |
 
 ## Key decisions
 
@@ -77,11 +77,11 @@ The catalog lives in `src/data/products.ts`. `src/lib/price-order.ts` turns a li
 
 Copy `.env.example` to `.env` and fill it in:
 
-| Variable | Where it's used | Where to find it |
-| --- | --- | --- |
-| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Browser | Firebase console, Project settings, Your apps |
-| `VITE_STRIPE_PUBLISHABLE_KEY` | Browser | Stripe dashboard, Developers, API keys |
-| `STRIPE_SECRET_KEY` | Vercel function only | Stripe dashboard, Developers, API keys |
+| Variable                                                                                                 | Where it's used      | Where to find it                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------- |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Browser              | Firebase console, Project settings, Your apps |
+| `VITE_STRIPE_PUBLISHABLE_KEY`                                                                            | Browser              | Stripe dashboard, Developers, API keys        |
+| `STRIPE_SECRET_KEY`                                                                                      | Vercel function only | Stripe dashboard, Developers, API keys        |
 
 ### Install and run
 

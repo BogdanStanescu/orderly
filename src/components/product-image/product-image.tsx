@@ -3,7 +3,11 @@ import { imageSourceSet } from "@/lib/image-sources";
 import type { ProductImageProps } from "./product-image.types";
 
 // Responsive, lazy by default, and square so the layout doesn't jump while it loads.
-export const ProductImage = ({ image, isEager = false, className = "" }: ProductImageProps) => (
+export const ProductImage = ({
+  image,
+  isEager = false,
+  className = "",
+}: ProductImageProps) => (
   <img
     src={image.url}
     srcSet={imageSourceSet(image.url)}

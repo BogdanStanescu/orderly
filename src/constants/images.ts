@@ -3,7 +3,8 @@ export const PRODUCT_IMAGE_WIDTHS = [320, 480, 720];
 
 // A card is the full width on phones, half on small tablets, and a quarter of a
 // 1200px grid on desktop.
-export const PRODUCT_IMAGE_SIZES = "(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw";
+export const PRODUCT_IMAGE_SIZES =
+  "(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw";
 
 // Basket and order thumbnails are 80px squares.
 export const BASKET_IMAGE_SIZES = "80px";

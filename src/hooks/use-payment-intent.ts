@@ -8,7 +8,10 @@ interface PaymentIntentState {
 
 // Asks the server to price the basket and open a Stripe payment for it.
 export const usePaymentIntent = (productIds: string[]) => {
-  const [paymentIntent, setPaymentIntent] = useState<PaymentIntentState>({ clientSecret: null, error: null });
+  const [paymentIntent, setPaymentIntent] = useState<PaymentIntentState>({
+    clientSecret: null,
+    error: null,
+  });
   const basketKey = productIds.join(",");
 
   useEffect(() => {
@@ -28,12 +31,18 @@ export const usePaymentIntent = (productIds: string[]) => {
         const body = await response.json();
 
         setPaymentIntent(
-          response.ok ? { clientSecret: body.clientSecret, error: null } : { clientSecret: null, error: body.error }
+          response.ok
+            ? { clientSecret: body.clientSecret, error: null }
+            : { clientSecret: null, error: body.error },
         );
       })
       .catch((error: Error) => {
         if (error.name !== "AbortError") {
-          setPaymentIntent({ clientSecret: null, error: "We couldn't reach the payment server. Try again in a moment." });
+          setPaymentIntent({
+            clientSecret: null,
+            error:
+              "We couldn't reach the payment server. Try again in a moment.",
+          });
         }
       });
 
