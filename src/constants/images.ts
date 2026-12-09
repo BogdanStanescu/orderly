@@ -5,6 +5,9 @@ export const PRODUCT_IMAGE_WIDTHS = [320, 480, 720];
 // 1200px grid on desktop.
 export const PRODUCT_IMAGE_SIZES = "(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw";
 
+// Basket and order thumbnails are 80px squares.
+export const BASKET_IMAGE_SIZES = "80px";
+
 // The first row is visible straight away, so those images load eagerly.
 export const EAGER_IMAGE_COUNT = 4;
 
