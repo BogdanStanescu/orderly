@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# Orderly
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+[![CI](https://github.com/BogdanStanescu/orderly/actions/workflows/ci.yml/badge.svg)](https://github.com/BogdanStanescu/orderly/actions/workflows/ci.yml)
 
-## Available Scripts
+Orderly is a small online store: browse products, fill a basket, sign in and pay by card through Stripe, then see every order you've placed. I built the first version in January 2021, an Amazon-style store on React, Express, Firebase and Stripe. In 2026 I rebuilt it on Vite, React 19 and TypeScript, and added server-side pricing, tests and CI.
 
-In the project directory, you can run:
+**Live demo:** [LIVE_DEMO_URL](LIVE_DEMO_URL). Payments run in Stripe test mode: pay with the card `4242 4242 4242 4242`, any future expiry date and any CVC. Nothing is charged or shipped.
 
-### `npm start`
+![The Orderly storefront: a product grid with headphones, a smartwatch, sneakers and a film camera](docs/storefront.jpg)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Features
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **Catalog and search.** Eight products with photos, prices and ratings. The search box in the header filters them by name and description.
+- **Basket.** Add the same product more than once and remove items one at a time. The subtotal comes from the same pricing function the server uses.
+- **Accounts.** Email and password sign-in with Firebase Authentication. Checkout and order history ask you to sign in first, then bring you back.
+- **Card payments.** Stripe's card field on the checkout page. A Vercel function prices the basket and opens the payment.
+- **Order history.** Each paid order is saved to Firestore under your account, with its items, total and date, newest first.
 
-### `npm test`
+## How it works
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```mermaid
+flowchart LR
+    shopper([Shopper]) --> app[React app<br/>Vite]
+    app -->|sign in| auth[Firebase Auth]
+    app -->|product IDs| api["/api/payments<br/>Vercel function"]
+    api -->|price from catalog,<br/>create PaymentIntent| stripe[Stripe]
+    api -->|client secret| app
+    app -->|confirm card payment| stripe
+    app -->|save paid order| db[(Firestore<br/>users/uid/orders)]
+```
 
-### `npm run build`
+The catalog lives in `src/data/products.ts`. `src/lib/price-order.ts` turns a list of product IDs into a total in cents. The basket page calls it to show the subtotal, and `api/payments.ts` calls it again on the server to decide what Stripe charges.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Area | Library |
+| --- | --- |
+| App | React 19, TypeScript, Vite, React Router |
+| Styling | Tailwind CSS 4, lucide-react icons |
+| Accounts and orders | Firebase Authentication, Cloud Firestore |
+| Payments | Stripe PaymentIntents, Stripe.js card element |
+| Server | One Vercel function (`api/payments.ts`) |
+| Tests | Vitest, Testing Library |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Key decisions
 
-### `npm run eject`
+- **The server sets the price.** The browser sends product IDs and the server prices them from the catalog, so editing the request can't change what Stripe charges. The 2021 version sent the total in the query string.
+- **The Stripe secret key stays on the server.** It's read from `STRIPE_SECRET_KEY` in the Vercel function and never reaches the browser or the repository.
+- **Free tiers only.** Payments moved from a Firebase Cloud Function, which needs a paid plan, to a Vercel function. Firebase only handles sign-in and orders, which fit its free plan.
+- **Fast first load.** Checkout, orders and sign-in load on demand, so the product grid doesn't download Stripe or Firestore. Product photos come in three sizes, and the browser picks the smallest that fits the screen.
+- **Orders belong to their shopper.** Firestore rules let a signed-in user read and write only their own orders.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Getting started
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Prerequisites
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- Node.js 22 or newer
+- A Firebase project with Email/Password sign-in and Firestore enabled
+- A Stripe account in test mode
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Environment variables
 
-## Learn More
+Copy `.env.example` to `.env` and fill it in:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Variable | Where it's used | Where to find it |
+| --- | --- | --- |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` | Browser | Firebase console, Project settings, Your apps |
+| `VITE_STRIPE_PUBLISHABLE_KEY` | Browser | Stripe dashboard, Developers, API keys |
+| `STRIPE_SECRET_KEY` | Vercel function only | Stripe dashboard, Developers, API keys |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Install and run
 
-### Code Splitting
+```bash
+npm install
+npx vercel dev
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+`vercel dev` serves the app and the `/api/payments` function together. `npm run dev` runs only the app, so checkout won't work there.
 
-### Analyzing the Bundle Size
+Deploy the Firestore rules once:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npx firebase-tools deploy --only firestore:rules
+```
 
-### Making a Progressive Web App
+## Tests and CI
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm test
+```
 
-### Advanced Configuration
+18 Vitest tests cover the pricing function, the basket reducer, price and image formatting, the payments endpoint with Stripe mocked, and the product card and search. GitHub Actions runs lint, the type check, the tests and a production build on every push and pull request.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Credits
 
-### Deployment
+Product photos are CC0 images from Unsplash, hosted on Wikimedia Commons. Each entry in `src/data/products.ts` links to its source page and names the photographer.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## License
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT
