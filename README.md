@@ -93,7 +93,7 @@ npm test
 
 ## Credits
 
-Product photos are CC0 images from Unsplash, taken from Wikimedia Commons and served from `public/products` in three square sizes. Each entry in `src/data/products.ts` links to its source page and names the photographer.
+Product photos are CC0 images from Unsplash, taken from Wikimedia Commons and served from `public/products` as WebP in three square sizes. Each entry in `src/data/products.ts` links to its source page and names the photographer.
 
 ## License
 
