@@ -1,20 +1,35 @@
+<div align="center">
+
+<img src="public/favicon.svg" alt="" width="64" height="64">
+
 # Orderly
+
+A small online store with a basket, accounts and Stripe card payments.
 
 [![CI](https://github.com/BogdanStanescu/orderly/actions/workflows/ci.yml/badge.svg)](https://github.com/BogdanStanescu/orderly/actions/workflows/ci.yml)
 
-Orderly is a small online store: browse products, fill a basket, sign in and pay by card through Stripe, then see every order you've placed. I built the first version in January 2021, an Amazon-style store on React, Express, Firebase and Stripe. In 2026 I rebuilt it on Vite, React 19 and TypeScript, and added server-side pricing, tests and CI.
+[Live demo](https://orderly-five.vercel.app) · [Features](#features) · [How it works](#how-it-works) · [Getting started](#getting-started)
 
-**Live demo:** [https://orderly-five.vercel.app](https://orderly-five.vercel.app). Payments run in Stripe test mode: pay with the card `4242 4242 4242 4242`, any future expiry date and any CVC. Nothing is charged or shipped.
+</div>
+
+Orderly is a small online store. Browse products, fill a basket, sign in and pay by card through Stripe, then see every order you've placed.
+
+> [!TIP]
+> Try it at [orderly-five.vercel.app](https://orderly-five.vercel.app). Payments run in Stripe test mode, so nothing is charged or shipped. Pay with the card `4242 4242 4242 4242`, any future expiry date and any CVC.
+
+I built the first version in January 2021 with React, Express, Firebase and Stripe. In 2026 I rebuilt it in TypeScript on Vite and React 19, moved pricing to the server, and added 31 tests and CI.
 
 ![The Orderly storefront: a product grid with headphones, a smartwatch, sneakers and a film camera](docs/storefront.jpg)
 
 ## Features
 
-- **Catalog and search.** Eight products with photos, prices and ratings. The search box in the header filters them by name and description.
-- **Basket.** One line per product, with buttons to change the quantity and a total for each line. The subtotal comes from the same pricing function the server uses.
-- **Accounts.** Email and password sign-in with Firebase Authentication. Checkout and order history ask you to sign in first, then bring you back.
-- **Card payments.** Stripe's card field on the checkout page. A Vercel function prices the basket and opens the payment.
-- **Order history.** Each paid order is saved to Firestore under your account, with its items, total and date, newest first.
+- **Catalog and search.** The search box in the header filters eight products by name and description. Each one has a photo, a price and a rating.
+- **Basket.** Each product gets one line with its quantity, buttons to change it and a line total. The subtotal comes from the same pricing function the server charges with.
+- **Accounts.** Sign in with email and password through Firebase Authentication. Checkout and order history ask you to sign in first, then bring you back.
+- **Card payments.** Pay on the checkout page with Stripe's card field. A Vercel function prices the basket and opens the payment.
+- **Order history.** Every paid order is saved to Firestore under your account with its items, total and date, and listed newest first.
+
+![The basket: two studio headphones, a film camera and a canvas backpack, each with quantity buttons and a line total, next to a $332.00 subtotal and a button to go to checkout](docs/basket.png)
 
 ## How it works
 
@@ -29,7 +44,7 @@ flowchart LR
     app -->|save paid order| db[(Firestore<br/>users/uid/orders)]
 ```
 
-The catalog lives in `src/data/products.ts`. `src/lib/price-order.ts` turns a list of product IDs into a total in cents. The basket page calls it to show the subtotal, and `api/payments.ts` calls it again on the server to decide what Stripe charges.
+The catalog lives in `src/data/products.ts`. `src/lib/price-order.ts` turns a list of product IDs into a total in cents. The basket page calls it for the subtotal, and `api/payments.ts` calls it again on the server to set what Stripe charges.
 
 ### Stack
 
@@ -44,11 +59,11 @@ The catalog lives in `src/data/products.ts`. `src/lib/price-order.ts` turns a li
 
 ## Key decisions
 
-- **The server sets the price.** The browser sends product IDs and the server prices them from the catalog, so editing the request can't change what Stripe charges. The 2021 version sent the total in the query string.
-- **The Stripe secret key stays on the server.** It's read from `STRIPE_SECRET_KEY` in the Vercel function and never reaches the browser or the repository.
-- **Free tiers only.** Payments moved from a Firebase Cloud Function, which needs a paid plan, to a Vercel function. Firebase only handles sign-in and orders, which fit its free plan.
-- **Fast first load.** Checkout, orders and sign-in load on demand, so the product grid doesn't download Stripe or Firestore. Product photos come in three sizes, and the browser picks the smallest that fits the screen.
-- **Orders belong to their shopper.** Firestore rules let a signed-in user read and write only their own orders.
+- **Shoppers can't change what they're charged.** The browser sends only product IDs, and the server prices them from the catalog. The 2021 version took the total from the query string.
+- **The Stripe secret key never reaches the browser.** The Vercel function reads it from `STRIPE_SECRET_KEY`, and it stays out of the repository.
+- **It runs on free tiers.** Payments moved from a Firebase Cloud Function, which needs a paid plan, to a Vercel function. Firebase only handles sign-in and orders, which fit its free plan.
+- **The product grid loads fast.** Checkout, orders and sign-in load on demand, so the grid doesn't download Stripe or Firestore. Each photo comes in three sizes, and the browser picks the smallest that fits the screen.
+- **Each shopper sees only their own orders.** Firestore rules let a signed-in user read and write only the orders under their own account.
 
 ## Getting started
 
@@ -75,7 +90,10 @@ npm install
 npx vercel dev
 ```
 
-`vercel dev` serves the app and the `/api/payments` function together. `npm run dev` runs only the app, so checkout won't work there.
+`vercel dev` serves the app and the `/api/payments` function together.
+
+> [!NOTE]
+> `npm run dev` runs only the app, so checkout won't work there.
 
 Deploy the Firestore rules once:
 
@@ -89,12 +107,8 @@ npx firebase-tools deploy --only firestore:rules
 npm test
 ```
 
-31 Vitest tests cover the pricing function, the basket reducer and its quantities, price and image formatting, the payments endpoint with Stripe mocked, the unsaved-order notice, the demo banner, the basket page, and the product card and search. GitHub Actions runs lint, the type check, the tests and a production build on every push and pull request.
+31 Vitest tests cover the pricing function, the basket reducer and its quantities, price and image formatting, the payments endpoint with Stripe mocked, the unsaved-order notice, the demo banner, the basket page, and the product card and search. GitHub Actions runs lint, the type check, the tests and a production build on every push to `main` and every pull request.
 
 ## Credits
 
 Product photos are CC0 images from Unsplash, taken from Wikimedia Commons and served from `public/products` as WebP in three square sizes. Each entry in `src/data/products.ts` links to its source page and names the photographer.
-
-## License
-
-MIT
