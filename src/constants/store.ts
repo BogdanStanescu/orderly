@@ -7,3 +7,5 @@ export const TEST_CARD_NUMBER = "4242 4242 4242 4242";
 
 // Every demo order ships to the same made-up address, kept from the 2021 version.
 export const DEMO_DELIVERY_ADDRESS = ["123 React Lane", "Los Angeles, CA"];
+
+export const DEMO_BANNER_DISMISSED_KEY = "orderly:demo-banner-dismissed";
