@@ -1,6 +1,7 @@
+// Relative imports end in .js because Vercel runs this file as native ESM, which needs extensions.
 import Stripe from "stripe";
-import { CURRENCY } from "../src/constants/money";
-import { InvalidOrderError, priceOrder } from "../src/lib/price-order";
+import { CURRENCY } from "../src/constants/money.js";
+import { InvalidOrderError, priceOrder } from "../src/lib/price-order.js";
 
 const isProductIdList = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");

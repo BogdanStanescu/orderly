@@ -1,5 +1,5 @@
 import { sumBy } from "lodash-es";
-import { findProduct } from "./catalog";
+import { findProduct } from "./catalog.js";
 
 export class InvalidOrderError extends Error {}
 
