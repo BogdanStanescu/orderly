@@ -4,7 +4,7 @@
 
 Orderly is a small online store: browse products, fill a basket, sign in and pay by card through Stripe, then see every order you've placed. I built the first version in January 2021, an Amazon-style store on React, Express, Firebase and Stripe. In 2026 I rebuilt it on Vite, React 19 and TypeScript, and added server-side pricing, tests and CI.
 
-**Live demo:** [LIVE_DEMO_URL](LIVE_DEMO_URL). Payments run in Stripe test mode: pay with the card `4242 4242 4242 4242`, any future expiry date and any CVC. Nothing is charged or shipped.
+**Live demo:** [https://orderly-five.vercel.app](https://orderly-five.vercel.app). Payments run in Stripe test mode: pay with the card `4242 4242 4242 4242`, any future expiry date and any CVC. Nothing is charged or shipped.
 
 ![The Orderly storefront: a product grid with headphones, a smartwatch, sneakers and a film camera](docs/storefront.jpg)
 
