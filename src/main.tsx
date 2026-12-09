@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app";
@@ -12,6 +13,7 @@ if (rootElement) {
       <StoreProvider>
         <App />
       </StoreProvider>
+      <Analytics />
     </StrictMode>
   );
 }
