@@ -1,6 +1,7 @@
 import { CARD_CLASS_NAME } from "@/constants/styles";
 import { formatOrderDate } from "@/lib/format-date";
 import { formatPrice } from "@/lib/format-price";
+import { groupItems } from "@/lib/group-items";
 import { BasketItem } from "@/components/basket-item/basket-item";
 import type { OrderCardProps } from "./order-card.types";
 
@@ -12,8 +13,8 @@ export const OrderCard = ({ order }: OrderCardProps) => (
     </header>
 
     <ul className="divide-y divide-line">
-      {order.items.map((item, index) => (
-        <BasketItem key={`${item.productId}-${index}`} name={item.name} priceInCents={item.priceInCents} image={{ url: item.imageUrl, alt: item.name }} />
+      {groupItems(order.items, (item) => item.productId).map(({ item, quantity }) => (
+        <BasketItem key={item.productId} name={item.name} priceInCents={item.priceInCents} quantity={quantity} image={{ url: item.imageUrl, alt: item.name }} />
       ))}
     </ul>
 

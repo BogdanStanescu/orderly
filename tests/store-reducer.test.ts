@@ -8,8 +8,17 @@ describe("storeReducer", () => {
     expect(storeReducer(initialStoreState, { type: "addToBasket", productId: "smartwatch" }).basket).toEqual(["smartwatch"]);
   });
 
-  it("removes only the item at the given position, keeping the duplicate", () => {
-    expect(storeReducer(withBasket, { type: "removeFromBasket", index: 0 }).basket).toEqual(["sunglasses", "enamel-mug"]);
+  it("removes one of a product, keeping the rest of that product", () => {
+    expect(storeReducer(withBasket, { type: "removeOneFromBasket", productId: "enamel-mug" }).basket).toEqual(["enamel-mug", "sunglasses"]);
+  });
+
+  it("never goes below zero: removing one of a product that isn't in the basket changes nothing", () => {
+    const emptied = storeReducer(storeReducer(withBasket, { type: "removeProductFromBasket", productId: "sunglasses" }), { type: "removeOneFromBasket", productId: "sunglasses" });
+    expect(emptied.basket).toEqual(["enamel-mug", "enamel-mug"]);
+  });
+
+  it("removes every one of a product", () => {
+    expect(storeReducer(withBasket, { type: "removeProductFromBasket", productId: "enamel-mug" }).basket).toEqual(["sunglasses"]);
   });
 
   it("empties the basket after a payment", () => {

@@ -11,7 +11,7 @@ Orderly is a small online store: browse products, fill a basket, sign in and pay
 ## Features
 
 - **Catalog and search.** Eight products with photos, prices and ratings. The search box in the header filters them by name and description.
-- **Basket.** Add the same product more than once and remove items one at a time. The subtotal comes from the same pricing function the server uses.
+- **Basket.** One line per product, with buttons to change the quantity and a total for each line. The subtotal comes from the same pricing function the server uses.
 - **Accounts.** Email and password sign-in with Firebase Authentication. Checkout and order history ask you to sign in first, then bring you back.
 - **Card payments.** Stripe's card field on the checkout page. A Vercel function prices the basket and opens the payment.
 - **Order history.** Each paid order is saved to Firestore under your account, with its items, total and date, newest first.
@@ -89,7 +89,7 @@ npx firebase-tools deploy --only firestore:rules
 npm test
 ```
 
-25 Vitest tests cover the pricing function, the basket reducer, price and image formatting, the payments endpoint with Stripe mocked, the unsaved-order notice, the demo banner, and the product card and search. GitHub Actions runs lint, the type check, the tests and a production build on every push and pull request.
+31 Vitest tests cover the pricing function, the basket reducer and its quantities, price and image formatting, the payments endpoint with Stripe mocked, the unsaved-order notice, the demo banner, the basket page, and the product card and search. GitHub Actions runs lint, the type check, the tests and a production build on every push and pull request.
 
 ## Credits
 

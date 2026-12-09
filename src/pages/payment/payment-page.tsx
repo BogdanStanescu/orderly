@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 import { NEXT_PAGE_PARAMETER, ROUTES } from "@/constants/routes";
 import { DEMO_DELIVERY_ADDRESS } from "@/constants/store";
 import { CARD_CLASS_NAME, PAGE_CLASS_NAME } from "@/constants/styles";
+import { useBasketLines } from "@/hooks/use-basket-lines";
 import { useBasketProducts } from "@/hooks/use-basket-products";
 import { usePaymentIntent } from "@/hooks/use-payment-intent";
 import { useStore } from "@/hooks/use-store";
@@ -14,6 +15,7 @@ import { PaymentForm } from "@/components/payment-form/payment-form";
 const PaymentPage = () => {
   const { state } = useStore();
   const basketProducts = useBasketProducts();
+  const basketLines = useBasketLines();
   const { clientSecret, error } = usePaymentIntent(state.basket);
 
   if (!state.user) {
@@ -38,8 +40,8 @@ const PaymentPage = () => {
         </div>
 
         <ul className="divide-y divide-line">
-          {basketProducts.map((product, index) => (
-            <BasketItem key={`${product.id}-${index}`} name={product.name} priceInCents={product.priceInCents} image={product.image} />
+          {basketLines.map(({ item: product, quantity }) => (
+            <BasketItem key={product.id} name={product.name} priceInCents={product.priceInCents} quantity={quantity} image={product.image} />
           ))}
         </ul>
       </section>

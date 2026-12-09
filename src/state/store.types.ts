@@ -13,7 +13,8 @@ export interface StoreState {
 
 export type StoreAction =
   | { type: "addToBasket"; productId: string }
-  | { type: "removeFromBasket"; index: number }
+  | { type: "removeOneFromBasket"; productId: string }
+  | { type: "removeProductFromBasket"; productId: string }
   | { type: "emptyBasket" }
   | { type: "setUser"; user: SignedInUser | null };
 

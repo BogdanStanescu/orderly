@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
 import { CARD_CLASS_NAME, PAGE_CLASS_NAME, PRIMARY_BUTTON_CLASS_NAME, SECONDARY_BUTTON_CLASS_NAME } from "@/constants/styles";
-import { useBasketProducts } from "@/hooks/use-basket-products";
+import { useBasketLines } from "@/hooks/use-basket-lines";
 import { useStore } from "@/hooks/use-store";
 import { formatPrice } from "@/lib/format-price";
 import { priceOrder } from "@/lib/price-order";
@@ -11,9 +11,9 @@ import { EmptyState } from "@/components/empty-state/empty-state";
 
 export const BasketPage = () => {
   const { state, dispatch } = useStore();
-  const basketProducts = useBasketProducts();
+  const basketLines = useBasketLines();
 
-  if (!basketProducts.length) {
+  if (!basketLines.length) {
     return (
       <div className={PAGE_CLASS_NAME}>
         <EmptyState title="Your basket is empty.">
@@ -30,13 +30,16 @@ export const BasketPage = () => {
       <section className={`${CARD_CLASS_NAME} px-6 py-2`}>
         <h1 className="border-b border-line py-4 text-xl font-bold">Your basket</h1>
         <ul className="divide-y divide-line">
-          {basketProducts.map((product, index) => (
+          {basketLines.map(({ item: product, quantity }) => (
             <BasketItem
-              key={`${product.id}-${index}`}
+              key={product.id}
               name={product.name}
               priceInCents={product.priceInCents}
+              quantity={quantity}
               image={product.image}
-              onRemove={() => dispatch({ type: "removeFromBasket", index })}
+              onIncrease={() => dispatch({ type: "addToBasket", productId: product.id })}
+              onDecrease={() => dispatch({ type: "removeOneFromBasket", productId: product.id })}
+              onRemove={() => dispatch({ type: "removeProductFromBasket", productId: product.id })}
             />
           ))}
         </ul>
