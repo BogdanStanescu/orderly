@@ -1,5 +1,5 @@
-// Wikimedia serves these thumbnail widths; the browser picks the smallest that fits.
-export const PRODUCT_IMAGE_WIDTHS = [330, 500, 960];
+// Each photo in public/products comes in these square widths; the browser picks the smallest that fits.
+export const PRODUCT_IMAGE_WIDTHS = [320, 480, 720];
 
 // A card is the full width on phones, half on small tablets, and a quarter of a
 // 1200px grid on desktop.
@@ -10,4 +10,4 @@ export const EAGER_IMAGE_COUNT = 4;
 
 const LARGEST_WIDTH = PRODUCT_IMAGE_WIDTHS[PRODUCT_IMAGE_WIDTHS.length - 1];
 
-export const LARGEST_WIDTH_SEGMENT = `/${LARGEST_WIDTH}px-`;
+export const LARGEST_WIDTH_SUFFIX = `-${LARGEST_WIDTH}.jpg`;

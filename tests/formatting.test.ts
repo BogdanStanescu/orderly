@@ -10,11 +10,11 @@ describe("formatPrice", () => {
 });
 
 describe("imageSourceSet", () => {
-  it("lists every Wikimedia thumbnail width for the browser to choose from", () => {
-    const url = "https://thumb.wikimedia.org/a/ab/Mug.jpg/960px-Mug.jpg";
+  it("lists every photo width for the browser to choose from", () => {
+    const url = "/products/enamel-mug-720.jpg";
 
     expect(imageSourceSet(url)).toBe(
-      "https://thumb.wikimedia.org/a/ab/Mug.jpg/330px-Mug.jpg 330w, https://thumb.wikimedia.org/a/ab/Mug.jpg/500px-Mug.jpg 500w, https://thumb.wikimedia.org/a/ab/Mug.jpg/960px-Mug.jpg 960w"
+      "/products/enamel-mug-320.jpg 320w, /products/enamel-mug-480.jpg 480w, /products/enamel-mug-720.jpg 720w"
     );
   });
 });

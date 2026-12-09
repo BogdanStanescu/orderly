@@ -34,7 +34,7 @@ describe("ProductCard", () => {
     const image = screen.getByRole("img", { name: products[0].name });
 
     expect(image).toHaveAttribute("loading", "lazy");
-    expect(image.getAttribute("srcset")).toContain("330w");
+    expect(image.getAttribute("srcset")).toContain("320w");
   });
 });
 

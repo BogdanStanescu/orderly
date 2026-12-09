@@ -1,6 +1,7 @@
 import type { Product } from "../types/product";
 
-// Photos are CC0 Unsplash images hosted on Wikimedia Commons; each links to its source page.
+// Photos are CC0 Unsplash images from Wikimedia Commons, cropped square and served from
+// public/products; each links to its source page.
 export const products: Product[] = [
   {
     id: "studio-headphones",
@@ -9,7 +10,7 @@ export const products: Product[] = [
     priceInCents: 9900,
     rating: 5,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Grado_Headphones_SR80e_%28Unsplash%29.jpg/960px-Grado_Headphones_SR80e_%28Unsplash%29.jpg",
+      url: "/products/studio-headphones-720.jpg",
       alt: "Studio headphones",
       credit: "Michael Mroczek",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Grado_Headphones_SR80e_(Unsplash).jpg",
@@ -22,7 +23,7 @@ export const products: Product[] = [
     priceInCents: 19900,
     rating: 4,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Apple_watch_on_side_%28Unsplash%29.jpg/960px-Apple_watch_on_side_%28Unsplash%29.jpg",
+      url: "/products/smartwatch-720.jpg",
       alt: "Smartwatch",
       credit: "Jens Kreuter",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Apple_watch_on_side_(Unsplash).jpg",
@@ -35,7 +36,7 @@ export const products: Product[] = [
     priceInCents: 8900,
     rating: 4,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Houston_sneakers_%28Unsplash%29.jpg/960px-Houston_sneakers_%28Unsplash%29.jpg",
+      url: "/products/knit-running-sneakers-720.jpg",
       alt: "Knit running sneakers",
       credit: "Ayo Ogunseinde",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Houston_sneakers_(Unsplash).jpg",
@@ -48,7 +49,7 @@ export const products: Product[] = [
     priceInCents: 5900,
     rating: 3,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Vintage_Camera_%28Unsplash%29.jpg/960px-Vintage_Camera_%28Unsplash%29.jpg",
+      url: "/products/film-camera-720.jpg",
       alt: "Film camera",
       credit: "James Bold",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Vintage_Camera_(Unsplash).jpg",
@@ -61,7 +62,7 @@ export const products: Product[] = [
     priceInCents: 3900,
     rating: 4,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/RayBan_sunglasses_%28Unsplash%29.jpg/960px-RayBan_sunglasses_%28Unsplash%29.jpg",
+      url: "/products/sunglasses-720.jpg",
       alt: "Sunglasses",
       credit: "Ethan Robertson",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:RayBan_sunglasses_(Unsplash).jpg",
@@ -74,7 +75,7 @@ export const products: Product[] = [
     priceInCents: 7500,
     rating: 5,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Fjallraven_Kanken_backpack_%28Unsplash%29.jpg/960px-Fjallraven_Kanken_backpack_%28Unsplash%29.jpg",
+      url: "/products/canvas-backpack-720.jpg",
       alt: "Canvas backpack",
       credit: "Mitchell Orr",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Fjallraven_Kanken_backpack_(Unsplash).jpg",
@@ -87,7 +88,7 @@ export const products: Product[] = [
     priceInCents: 14900,
     rating: 4,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bose_speaker_%28Unsplash%29.jpg/960px-Bose_speaker_%28Unsplash%29.jpg",
+      url: "/products/desk-speaker-720.jpg",
       alt: "Desk speaker",
       credit: "Gabriel Beaudry",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Bose_speaker_(Unsplash).jpg",
@@ -100,7 +101,7 @@ export const products: Product[] = [
     priceInCents: 1200,
     rating: 5,
     image: {
-      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Coffee_Mug_%28Unsplash%29.jpg/960px-Coffee_Mug_%28Unsplash%29.jpg",
+      url: "/products/enamel-mug-720.jpg",
       alt: "Enamel mug",
       credit: "Ryan Holloway",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Coffee_Mug_(Unsplash).jpg",
