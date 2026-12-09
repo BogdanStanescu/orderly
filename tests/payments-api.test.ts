@@ -27,6 +27,13 @@ describe("POST /api/payments", () => {
     expect(createPaymentIntent).toHaveBeenCalledWith(expect.objectContaining({ amount: 21100, currency: "usd" }));
   });
 
+  it("ignores a quantity sent by the browser, so a basket can't hold minus ten of anything", async () => {
+    const response = await pay({ productIds: ["studio-headphones"], quantity: -10 });
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ amountInCents: 9900 });
+  });
+
   it("answers 400 for a product that isn't in the catalog", async () => {
     const response = await pay({ productIds: ["free-laptop"] });
 
