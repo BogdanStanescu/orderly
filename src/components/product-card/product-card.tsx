@@ -18,12 +18,12 @@ export const ProductCard = ({ product, isImageEager }: ProductCardProps) => {
         <p className="text-sm leading-relaxed text-muted">{product.description}</p>
         <Rating rating={product.rating} />
 
-        <div className="mt-auto flex items-center justify-between pt-3">
+        <div className="mt-auto flex flex-col gap-3 pt-3">
           <span className="text-lg font-bold">{formatPrice(product.priceInCents)}</span>
           <button
             type="button"
             onClick={() => dispatch({ type: "addToBasket", productId: product.id })}
-            className={PRIMARY_BUTTON_CLASS_NAME}
+            className={`${PRIMARY_BUTTON_CLASS_NAME} w-full whitespace-nowrap`}
           >
             <Plus aria-hidden className="size-4" />
             Add to basket
