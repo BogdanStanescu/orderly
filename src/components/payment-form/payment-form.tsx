@@ -36,7 +36,9 @@ export const PaymentForm = ({ clientSecret, products, amountInCents }: PaymentFo
       return;
     }
 
-    await saveOrder(state.user.id, {
+    // The card is charged at this point, so the basket empties and the shopper
+    // lands on their orders either way; a failed save shows up there as a notice.
+    const isSaved = await saveOrder(state.user.id, {
       id: result.paymentIntent.id,
       amountInCents: result.paymentIntent.amount,
       createdAt: result.paymentIntent.created,
@@ -46,10 +48,15 @@ export const PaymentForm = ({ clientSecret, products, amountInCents }: PaymentFo
         priceInCents: product.priceInCents,
         imageUrl: product.image.url,
       })),
-    });
+    })
+      .then(() => true)
+      .catch(() => false);
 
     dispatch({ type: "emptyBasket" });
-    navigate(ROUTES.orders, { replace: true });
+    navigate(ROUTES.orders, {
+      replace: true,
+      state: isSaved ? null : { unsavedPaymentId: result.paymentIntent.id },
+    });
   };
 
   return (

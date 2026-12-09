@@ -89,7 +89,7 @@ npx firebase-tools deploy --only firestore:rules
 npm test
 ```
 
-18 Vitest tests cover the pricing function, the basket reducer, price and image formatting, the payments endpoint with Stripe mocked, and the product card and search. GitHub Actions runs lint, the type check, the tests and a production build on every push and pull request.
+24 Vitest tests cover the pricing function, the basket reducer, price and image formatting, the payments endpoint with Stripe mocked, the unsaved-order notice, and the product card and search. GitHub Actions runs lint, the type check, the tests and a production build on every push and pull request.
 
 ## Credits
 
