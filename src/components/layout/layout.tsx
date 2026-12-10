@@ -13,7 +13,11 @@ export const Layout = () => (
     </main>
 
     <footer className="border-t border-line bg-white px-4 py-6 text-center text-sm text-muted">
-      Built by{" "}
+      Crafted with{" "}
+      <span role="img" aria-label="love">
+        ❤️
+      </span>{" "}
+      by{" "}
       <a
         href={AUTHOR.portfolioUrl}
         target="_blank"
