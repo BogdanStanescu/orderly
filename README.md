@@ -10,7 +10,7 @@ A small online store with a basket, accounts and Stripe card payments.
 
 [Live demo](https://orderly-five.vercel.app) · [Features](#features) · [How it works](#how-it-works) · [Getting started](#getting-started)
 
-Case study: [bogdanstanescu.com/projects/orderly](https://bogdanstanescu.com/projects/orderly) · Built by [Bogdan Stanescu](https://bogdanstanescu.com)
+Case study: [bogdanstanescu.com/projects/orderly](https://bogdanstanescu.com/projects/orderly) · Crafted with ❤️ by [Bogdan Stanescu](https://bogdanstanescu.com)
 
 </div>
 
