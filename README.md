@@ -10,6 +10,8 @@ A small online store with a basket, accounts and Stripe card payments.
 
 [Live demo](https://orderly-five.vercel.app) · [Features](#features) · [How it works](#how-it-works) · [Getting started](#getting-started)
 
+Case study: [bogdanstanescu.com/projects/orderly](https://bogdanstanescu.com/projects/orderly) · Built by [Bogdan Stanescu](https://bogdanstanescu.com)
+
 </div>
 
 Orderly is a small online store. Browse products, fill a basket, sign in and pay by card through Stripe, then see every order you've placed.
